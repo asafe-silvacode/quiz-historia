@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="https://icons.iconarchive.com/icons/itzikgur/my-seven/256/Books-2-icon.png" type="image/x-icon">
+<title>Quiz: Imperialismo e Segunda Revolução Industrial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #faf7f1;
+  --cream2: #f3ece0;
+  --cream3: #ebe2d2;
+  --parchment: #d9d0bf;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --gold-pale: #fdf4d5;
+  --gold-mid: #e8c84a;
+  --terra: #9a3c18;
+  --terra-light: #c0522a;
+  --terra-pale: #fceee7;
+  --dark: #2c1a0e;
+  --dark2: #3d2b1a;
+  --mid: #6b5240;
+  --mid2: #8a6e58;
+  --text: #2c1a0e;
+  --text2: #6b5240;
+  --text3: #9a8060;
+  --border: rgba(139,106,88,0.16);
+  --border2: rgba(139,106,88,0.28);
+  --shadow: 0 2px 16px rgba(44,26,14,0.07);
+  --shadow2: 0 6px 30px rgba(44,26,14,0.13);
+  --r: 14px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER (LIGHT) ── */
+.site-header {
+  background: var(--cream2);
+  padding: 1.6rem 1.5rem 1.3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border2);
+}
+.site-header::before {
+  content:''; position:absolute; inset:0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 22px,
+    rgba(184,134,11,0.05) 22px, rgba(184,134,11,0.05) 23px);
+}
+.header-badge {
+  display:inline-block; background:var(--gold-pale);
+  border:1px solid rgba(184,134,11,0.35); border-radius:99px;
+  padding:0.22rem 0.8rem; font-size:0.65rem; font-weight:800;
+  color:var(--gold); text-transform:uppercase; letter-spacing:0.1em;
+  margin-bottom:0.6rem; position:relative;
+}
+.site-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.35rem, 4.5vw, 2.1rem);
+  color: var(--dark);
+  position: relative; font-weight: 900; line-height:1.2;
+}
+.site-title em { color: var(--gold); font-style: italic; }
+.site-subtitle {
+  font-size: 0.7rem; color: var(--text3);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-top: 0.35rem; position: relative; font-weight: 700;
+}
+.gold-line {
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-light) 30%, var(--gold) 50%, var(--gold-light) 70%, transparent 100%);
+}
+
+/* ── SCREENS ── */
+.screen {
+  min-height: calc(100vh - 96px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2rem 1rem 3rem;
+}
+.screen.hidden { display: none; }
+
+/* ── SETUP ── */
+.setup-wrap { width:100%; max-width:520px; }
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; color: var(--dark); margin-bottom: 0.15rem;
+}
+.page-sub {
+  font-size: 0.73rem; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-weight: 700; margin-bottom: 1.8rem;
+  padding-bottom: 0.8rem; border-bottom: 1px solid var(--border2);
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 1.3rem 1.5rem;
+  box-shadow: var(--shadow); margin-bottom: 0.85rem;
+}
+.form-lbl {
+  display: block; font-size: 0.7rem; font-weight: 800;
+  color: var(--text3); text-transform: uppercase;
+  letter-spacing: 0.09em; margin-bottom: 0.75rem;
+}
+.num-row { display:flex; gap:0.5rem; }
+.num-btn {
+  width:48px; height:48px; border-radius:10px;
+  border:1.5px solid var(--border2); background:var(--cream);
+  color:var(--mid); font-family:'Playfair Display',serif;
+  font-size:1.1rem; font-weight:700; cursor:pointer; transition:all 0.18s;
+}
+.num-btn:hover { border-color:var(--gold); background:var(--gold-pale); color:var(--gold); }
+.num-btn.active { border-color:var(--gold); background:var(--gold-pale); color:var(--gold); box-shadow:0 0 0 3px rgba(184,134,11,0.15); }
+
+.mode-row { display:flex; gap:0.5rem; }
+.mode-btn {
+  flex:1; padding:0.6rem 0.4rem; border-radius:10px;
+  border:1.5px solid var(--border2); background:var(--cream);
+  color:var(--mid); font-family:'Nunito',sans-serif;
+  font-size:0.79rem; font-weight:700; cursor:pointer; transition:all 0.18s; text-align:center;
+}
+.mode-btn:hover { border-color:var(--terra); background:var(--terra-pale); color:var(--terra); }
+.mode-btn.active { border-color:var(--terra); background:var(--terra-pale); color:var(--terra); box-shadow:0 0 0 3px rgba(154,60,24,0.1); }
+
+.group-inputs { display:flex; flex-direction:column; gap:0.6rem; }
+.g-row { display:flex; align-items:center; gap:0.75rem; }
+.g-badge {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; overflow:hidden;
+  border:1.5px solid var(--border2); background:var(--cream2);
+}
+.g-badge svg { width:34px; height:34px; }
+.g-input {
+  flex:1; background:var(--cream); border:1.5px solid var(--border2);
+  border-radius:9px; padding:0.52rem 0.85rem;
+  color:var(--text); font-family:'Nunito',sans-serif;
+  font-size:0.93rem; font-weight:700; outline:none; transition:border-color 0.18s;
+}
+.g-input:focus { border-color:var(--gold); background:var(--gold-pale); }
+.g-input::placeholder { color:var(--text3); font-weight:400; }
+
+.start-btn {
+  width:100%; padding:1rem; border-radius:12px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--terra) 100%);
+  border:none; color:#fff;
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem; font-style:italic; cursor:pointer;
+  transition:all 0.22s; margin-top:0.2rem;
+  box-shadow: 0 4px 20px rgba(184,134,11,0.28);
+}
+.start-btn em { font-style:normal; opacity:0.9; }
+.start-btn:hover { transform:translateY(-2px); box-shadow: 0 8px 28px rgba(184,134,11,0.35); }
+.start-btn:active { transform:none; }
+
+/* ── GAME ── */
+.game-wrap { width:100%; max-width:820px; display:flex; flex-direction:column; gap:0.85rem; }
+.game-hbar {
+  display:flex; align-items:center; justify-content:space-between;
+  background:#fff; border:1px solid var(--border2); border-radius:12px;
+  padding:0.75rem 1.25rem; box-shadow:var(--shadow); flex-wrap:wrap; gap:0.5rem;
+}
+.q-ctr { font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--mid); font-style:italic; }
+.prog-wrap { flex:1; margin:0 0.9rem; min-width:60px; height:5px; background:var(--cream2); border-radius:99px; overflow:hidden; }
+.prog-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--terra)); border-radius:99px; transition:width 0.5s ease; }
+
+.scores-mini { display:flex; gap:0.4rem; flex-wrap:wrap; justify-content:flex-end; }
+.s-chip {
+  display:flex; align-items:center; gap:0.25rem;
+  background:var(--cream2); border:1px solid var(--border2);
+  border-radius:99px; padding:0.18rem 0.5rem 0.18rem 0.22rem;
+  font-size:0.76rem; font-weight:800; color:var(--mid);
+}
+.s-chip svg { width:18px; height:18px; }
+.s-chip.active-g {
+  background:var(--gold-pale); border-color:var(--gold); color:var(--gold);
+  animation:pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(184,134,11,0.3);} 50%{box-shadow:0 0 0 5px rgba(184,134,11,0);} }
+
+.turn-banner {
+  background: linear-gradient(135deg, var(--gold-pale), #fff8e8);
+  border:1px solid rgba(184,134,11,0.28);
+  border-radius:12px; padding:0.7rem 1.2rem;
+  display:flex; align-items:center; gap:0.9rem;
+}
+.turn-av svg { width:44px; height:44px; }
+.turn-lbl { font-size:0.7rem; color:var(--text3); text-transform:uppercase; letter-spacing:0.07em; font-weight:700; }
+.turn-nm { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--terra); }
+
+.teacher-sel {
+  background:var(--terra-pale); border:1px solid rgba(154,60,24,0.2);
+  border-radius:12px; padding:0.75rem 1rem;
+  display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;
+}
+.teacher-sel.hidden { display:none; }
+.teacher-sel-lbl { font-size:0.7rem; font-weight:800; color:var(--terra); text-transform:uppercase; letter-spacing:0.07em; width:100%; margin-bottom:0.15rem; }
+.teacher-sel-btn {
+  display:flex; align-items:center; gap:0.45rem; background:#fff;
+  border:1px solid rgba(154,60,24,0.2); border-radius:9px;
+  padding:0.44rem 0.75rem; color:var(--terra);
+  font-family:'Nunito',sans-serif; font-size:0.84rem; font-weight:700;
+  cursor:pointer; transition:all 0.18s;
+}
+.teacher-sel-btn svg { width:22px; height:22px; }
+.teacher-sel-btn:hover { background:var(--terra-pale); border-color:var(--terra); transform:translateY(-1px); }
+
+.q-card {
+  background:#fff; border:1px solid var(--border2); border-radius:var(--r);
+  padding:1.85rem; box-shadow:var(--shadow);
+}
+.q-badge {
+  font-size:0.7rem; font-weight:800; color:var(--gold);
+  text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.6rem;
+  display:flex; align-items:center; gap:0.5rem;
+}
+.q-badge::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--border2),transparent); }
+.q-text {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1rem,2.5vw,1.2rem); line-height:1.65;
+  color:var(--dark); margin-bottom:1.4rem;
+}
+.opts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:0.6rem; }
+.opt-btn {
+  display:flex; align-items:flex-start; gap:0.75rem;
+  background:var(--cream); border:1.5px solid var(--border2); border-radius:11px;
+  padding:0.85rem 1rem; color:var(--text);
+  font-family:'Nunito',sans-serif; font-size:0.88rem; font-weight:600;
+  cursor:pointer; transition:all 0.18s; text-align:left; line-height:1.45;
+}
+.opt-btn:hover:not(:disabled) { border-color:var(--gold); background:var(--gold-pale); transform:translateY(-2px); box-shadow:0 4px 14px rgba(184,134,11,0.13); }
+.opt-ltr {
+  width:26px; height:26px; border-radius:7px;
+  background:var(--cream2); border:1px solid var(--border2);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:0.88rem; font-weight:700;
+  color:var(--mid); flex-shrink:0;
+}
+.opt-btn.correct { border-color:#2d7a2d; background:#edf7ed; color:#1a4d1a; }
+.opt-btn.correct .opt-ltr { background:#2d7a2d; color:#fff; border-color:#2d7a2d; }
+.opt-btn.wrong { border-color:var(--terra); background:var(--terra-pale); color:var(--terra); }
+.opt-btn.wrong .opt-ltr { background:var(--terra); color:#fff; border-color:var(--terra); }
+.opt-btn:disabled { cursor:default; transform:none; }
+
+.fb-box {
+  display:none; margin-top:1rem; border-radius:11px;
+  padding:0.9rem 1.15rem; font-size:0.9rem; font-weight:700; line-height:1.5;
+  animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn { from{transform:scale(0.9);opacity:0;} to{transform:scale(1);opacity:1;} }
+.fb-box.show { display:block; }
+.fb-correct { background:#edf7ed; border:1px solid #b7d9b7; color:#1a4d1a; }
+.fb-wrong { background:var(--terra-pale); border:1px solid rgba(154,60,24,0.28); color:var(--terra); }
+
+.nxt-btn {
+  display:none; margin-top:1rem; width:100%; padding:0.85rem;
+  border-radius:11px;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  border:none; color:#fff;
+  font-family:'Playfair Display',serif; font-size:1.05rem; font-style:italic;
+  cursor:pointer; transition:all 0.2s;
+}
+.nxt-btn em { color:var(--gold-light); font-style:normal; }
+.nxt-btn.show { display:block; animation:popIn 0.3s ease; }
+.nxt-btn:hover { opacity:0.9; }
+
+/* ── RANKING ── */
+.rank-wrap { width:100%; max-width:440px; }
+.rank-head { text-align:center; margin-bottom:1.5rem; }
+.rank-title { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--dark); }
+.rank-title em { color:var(--gold); }
+.rank-after { font-size:0.72rem; color:var(--text3); text-transform:uppercase; letter-spacing:0.08em; margin-top:0.25rem; font-weight:700; }
+.rank-item {
+  display:flex; align-items:center; gap:0.85rem;
+  background:#fff; border:1px solid var(--border2); border-radius:12px;
+  padding:0.8rem 1rem; margin-bottom:0.5rem; box-shadow:var(--shadow);
+  animation:slideIn 0.4s ease backwards;
+}
+@keyframes slideIn { from{transform:translateX(-24px);opacity:0;} to{transform:none;opacity:1;} }
+.rank-item.rk1 { border-color:rgba(184,134,11,0.4); background:var(--gold-pale); }
+.rank-item.rk2 { border-color:rgba(139,106,88,0.28); background:var(--cream2); }
+.rank-item.rk3 { border-color:rgba(154,60,24,0.2); background:var(--terra-pale); }
+.rank-pos { font-family:'Playfair Display',serif; font-size:1.2rem; width:28px; text-align:center; flex-shrink:0; }
+.rank-av { display:flex; align-items:center; }
+.rank-av svg { width:36px; height:36px; }
+.rank-nm { flex:1; font-weight:800; font-size:0.92rem; color:var(--dark); }
+.rank-pts { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--gold); font-weight:700; }
+.cont-btn {
+  width:100%; margin-top:1rem; padding:0.88rem; border-radius:12px;
+  background: linear-gradient(135deg, var(--dark), var(--dark2));
+  border:none; color:#fff;
+  font-family:'Playfair Display',serif; font-size:1.05rem; font-style:italic;
+  cursor:pointer; transition:all 0.2s;
+}
+.cont-btn em { color:var(--gold-light); font-style:normal; }
+.cont-btn:hover { opacity:0.9; transform:translateY(-1px); }
+
+/* ── PODIUM ── */
+#podium-screen { text-align:center; padding-bottom:3rem; }
+.pod-title { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,5vw,2.7rem); color:var(--dark); margin-bottom:0.15rem; }
+.pod-title em { color:var(--gold); }
+.pod-sub { font-size:0.73rem; color:var(--text3); text-transform:uppercase; letter-spacing:0.09em; margin-bottom:2.5rem; font-weight:700; }
+.confetti-c { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:10; overflow:hidden; }
+.conf-p { position:absolute; opacity:0; animation:cfall linear forwards; }
+@keyframes cfall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1;} 100%{transform:translateY(110vh) rotate(720deg);opacity:0;} }
+
+/* Kahoot-style podium */
+.pod-wrap {
+  display:flex; align-items:flex-end; justify-content:center;
+  gap:0.5rem; margin:0 auto 2rem; max-width:400px;
+}
+.pod-block {
+  display:flex; flex-direction:column; align-items:center;
+  transform:translateY(80px); opacity:0;
+  transition:all 0.9s cubic-bezier(0.34,1.56,0.64,1);
+}
+.pod-block.show { transform:translateY(0); opacity:1; }
+.pod-char { margin-bottom:-2px; position:relative; z-index:2; }
+.pod-char svg { width:72px; height:72px; filter:drop-shadow(0 4px 8px rgba(44,26,14,0.2)); }
+.pod-char-nm {
+  font-family:'Playfair Display',serif; font-size:0.82rem; color:var(--dark);
+  max-width:90px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-weight:700; margin-bottom:0.2rem;
+}
+.pod-char-pts {
+  font-size:0.75rem; color:var(--gold); font-weight:800;
+  margin-bottom:0.35rem;
+}
+.pod-bar {
+  border-radius:10px 10px 0 0; width:90px;
+  display:flex; align-items:flex-start; justify-content:center;
+  padding-top:0.7rem;
+  font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900;
+  color:rgba(255,255,255,0.9);
+  position:relative; overflow:hidden;
+}
+.pod-bar::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background:rgba(255,255,255,0.35); border-radius:4px 4px 0 0;
+}
+.pb1 { height:120px; background:linear-gradient(180deg,#f0b830,#c8920a); }
+.pb2 { height:88px; background:linear-gradient(180deg,#c8c0b4,#9a9088); }
+.pb3 { height:66px; background:linear-gradient(180deg,#d4865a,#a0522a); }
+
+.rest-lst { max-width:380px; width:100%; margin:0 auto 1.75rem; }
+.rest-it {
+  display:flex; align-items:center; gap:0.75rem;
+  background:#fff; border:1px solid var(--border); border-radius:11px;
+  padding:0.6rem 0.95rem; margin-bottom:0.45rem;
+  box-shadow:var(--shadow); animation:slideIn 0.5s ease backwards;
+}
+.rest-it svg { width:28px; height:28px; }
+.play-btn {
+  padding:0.9rem 2.4rem; border-radius:12px;
+  background: linear-gradient(135deg, var(--gold), var(--terra));
+  border:none; color:#fff;
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem; font-style:italic; cursor:pointer; transition:all 0.2s;
+  box-shadow: 0 4px 20px rgba(184,134,11,0.28);
+}
+.play-btn em { color:rgba(255,255,255,0.85); font-style:normal; }
+.play-btn:hover { transform:translateY(-2px); box-shadow: 0 8px 28px rgba(184,134,11,0.35); }
+
+@media(max-width:480px){
+  .opts-grid { grid-template-columns:1fr; }
+  .scores-mini { display:none; }
+  .pod-bar { width:76px; }
+  .pod-char svg { width:58px; height:58px; }
+}
+
+/* ── INSTRUCTIONS SCREEN ── */
+.instr-wrap { width:100%; max-width:560px; }
+.instr-title { font-family:'Playfair Display',serif; font-size:1.7rem; color:var(--dark); margin-bottom:0.1rem; }
+.instr-title em { color:var(--gold); font-style:italic; }
+.instr-sub { font-size:0.72rem; color:var(--text3); text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:1.6rem; padding-bottom:0.8rem; border-bottom:1px solid var(--border2); }
+.instr-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1rem; }
+@media(max-width:480px){ .instr-grid { grid-template-columns:1fr; } }
+.instr-card {
+  background:#fff; border:1px solid var(--border2); border-radius:13px;
+  padding:1.1rem 1.2rem; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:0.4rem;
+}
+.instr-icon { font-size:1.6rem; margin-bottom:0.2rem; }
+.instr-card-title { font-family:'Playfair Display',serif; font-size:0.95rem; color:var(--dark); font-weight:700; }
+.instr-card-desc { font-size:0.8rem; color:var(--text2); line-height:1.55; }
+.instr-highlight {
+  background:var(--gold-pale); border:1px solid rgba(184,134,11,0.3);
+  border-radius:13px; padding:1rem 1.25rem; margin-bottom:1rem;
+  font-size:0.85rem; color:var(--dark); line-height:1.6; font-weight:600;
+}
+.instr-highlight strong { color:var(--terra); }
+
+/* ── TIMER ── */
+.timer-wrap {
+  display:flex; align-items:center; gap:0.5rem;
+  background:var(--cream2); border:1.5px solid var(--border2);
+  border-radius:99px; padding:0.22rem 0.65rem 0.22rem 0.45rem;
+  font-family:'Playfair Display',serif; font-size:0.9rem;
+  color:var(--mid); font-weight:700; transition:all 0.3s;
+}
+.timer-wrap.urgent { background:#ffeaea; border-color:#e05050; color:#c02020; animation:timerPulse 0.5s ease-in-out infinite; }
+@keyframes timerPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+.timer-ring { width:22px; height:22px; position:relative; }
+.timer-ring svg { width:22px; height:22px; transform:rotate(-90deg); }
+.timer-ring circle { fill:none; stroke-width:3; }
+.timer-bg { stroke:var(--border2); }
+.timer-fg { stroke:var(--gold); stroke-linecap:round; transition:stroke-dashoffset 0.9s linear, stroke 0.3s; }
+.timer-wrap.urgent .timer-fg { stroke:#c02020; }
+#timer-val { min-width:18px; text-align:center; }
+
+/* score badge for speed bonus */
+.speed-badge {
+  display:inline-block; background:linear-gradient(135deg,var(--gold),var(--terra));
+  color:#fff; border-radius:99px; padding:0.12rem 0.55rem;
+  font-size:0.75rem; font-weight:800; margin-left:0.4rem;
+  animation:popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ── TURN OVERLAY ── */
+.turn-overlay {
+  position:fixed; inset:0; z-index:100;
+  background:rgba(44,26,14,0.72); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center;
+  animation:fadeIn 0.25s ease;
+}
+.turn-overlay-inner {
+  background:linear-gradient(135deg,var(--gold-pale),#fff8e0);
+  border:2px solid var(--gold); border-radius:20px;
+  padding:2rem 3rem; text-align:center;
+  box-shadow:0 16px 60px rgba(44,26,14,0.35);
+  animation:popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  min-width:260px;
+}
+.turn-overlay-lbl {
+  font-size:0.7rem; font-weight:800; color:var(--text3);
+  text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.6rem;
+}
+.turn-overlay-char svg { width:72px; height:72px; filter:drop-shadow(0 4px 10px rgba(44,26,14,0.2)); }
+.turn-overlay-name {
+  font-family:'Playfair Display',serif; font-size:1.5rem;
+  color:var(--terra); font-weight:900; margin-top:0.5rem;
+}
+.turn-overlay-action {
+  font-size:0.78rem; color:var(--text2); margin-top:0.3rem; font-weight:600;
+}
+.reading-overlay {
+  position:absolute; inset:0; border-radius:var(--r);
+  background:#fff; z-index:5;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:2rem; text-align:center;
+  animation:fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+.reading-overlay.hide {
+  animation:fadeOut 0.35s ease forwards;
+}
+@keyframes fadeOut { from{opacity:1;transform:scale(1);} to{opacity:0;transform:scale(0.97);} }
+.reading-q-num {
+  font-size:0.7rem; font-weight:800; color:var(--gold);
+  text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.8rem;
+}
+.reading-q-text {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.1rem,3vw,1.55rem);
+  line-height:1.6; color:var(--dark);
+  margin-bottom:1.8rem; max-width:560px;
+}
+.reading-countdown {
+  width:58px; height:58px; position:relative;
+}
+.reading-countdown svg { width:58px; height:58px; transform:rotate(-90deg); }
+.rc-bg { fill:none; stroke:var(--cream3); stroke-width:4; }
+.rc-fg { fill:none; stroke:var(--gold); stroke-width:4; stroke-linecap:round; transition:stroke-dashoffset 0.95s linear; }
+.rc-num {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:var(--terra);
+}
+.reading-hint {
+  margin-top:0.9rem; font-size:0.72rem; color:var(--text3);
+  font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+}
+.q-card { position:relative; overflow:hidden; }
+.tb-screen-wrap { width:100%; max-width:600px; text-align:center; }
+.tb-badge {
+  display:inline-block; background:linear-gradient(135deg,var(--terra),#7a1a00);
+  color:#fff; border-radius:99px; padding:0.3rem 1.1rem;
+  font-size:0.72rem; font-weight:800; letter-spacing:0.1em;
+  text-transform:uppercase; margin-bottom:1rem;
+  box-shadow:0 4px 16px rgba(154,60,24,0.35);
+  animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.tb-title { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--dark); margin-bottom:0.3rem; }
+.tb-title em { color:var(--terra); }
+.tb-desc { font-size:0.85rem; color:var(--text2); max-width:440px; margin:0 auto 1.5rem; line-height:1.6; }
+.tb-q-card { background:#fff; border:1.5px solid rgba(154,60,24,0.25); border-radius:var(--r); padding:1.6rem 1.8rem; box-shadow:0 6px 28px rgba(154,60,24,0.1); margin-bottom:1rem; text-align:left; }
+.tb-q-text { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--dark); margin-bottom:1.3rem; line-height:1.6; }
+.tb-groups { display:flex; flex-direction:column; gap:0.7rem; }
+.tb-group-row { display:flex; align-items:center; gap:0.85rem; background:var(--cream); border:1.5px solid var(--border2); border-radius:11px; padding:0.7rem 1rem; }
+.tb-group-row svg { width:32px; height:32px; flex-shrink:0; }
+.tb-group-name { flex:1; font-weight:800; font-size:0.9rem; color:var(--dark); }
+.tb-input {
+  width:110px; background:#fff; border:1.5px solid var(--border2);
+  border-radius:9px; padding:0.45rem 0.7rem;
+  font-family:'Playfair Display',serif; font-size:1rem; font-weight:700;
+  color:var(--dark); outline:none; text-align:center; transition:border-color 0.18s;
+}
+.tb-input:focus { border-color:var(--terra); }
+.tb-input::placeholder { color:var(--text3); font-size:0.75rem; font-family:'Nunito',sans-serif; font-weight:400; }
+.tb-submit-btn {
+  width:100%; padding:1rem; border-radius:12px;
+  background:linear-gradient(135deg,var(--terra),#7a1a00);
+  border:none; color:#fff;
+  font-family:'Playfair Display',serif; font-size:1.1rem; font-style:italic;
+  cursor:pointer; transition:all 0.22s; box-shadow:0 4px 20px rgba(154,60,24,0.3);
+}
+.tb-submit-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(154,60,24,0.4); }
+.tb-result-card { background:#fff; border:1.5px solid var(--border2); border-radius:var(--r); padding:1.5rem; box-shadow:var(--shadow); text-align:left; }
+.tb-result-title { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--dark); margin-bottom:0.3rem; }
+.tb-answer-reveal { font-size:0.85rem; color:var(--text2); margin-bottom:1rem; padding:0.7rem 1rem; background:var(--gold-pale); border-radius:9px; border:1px solid rgba(184,134,11,0.3); }
+.tb-res-row { display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.8rem; border-radius:10px; margin-bottom:0.4rem; }
+.tb-res-row.winner { background:var(--gold-pale); border:1.5px solid rgba(184,134,11,0.4); }
+.tb-res-row.loser { background:var(--cream); border:1px solid var(--border); }
+.tb-res-row svg { width:30px; height:30px; flex-shrink:0; }
+.tb-res-name { flex:1; font-weight:800; font-size:0.88rem; }
+.tb-res-diff { font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--mid); }
+.tb-res-diff.best { color:var(--terra); font-weight:800; }
+.tb-winner-badge { font-size:1.4rem; }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="header-badge">Perguntas e respostas em  grupo história</div>
+  <div class="site-title">Imperialismo &amp; <em>2ª Revolução Industrial</em></div>
+  <div class="site-subtitle">Professora Cristina</div>
+</div>
+<div class="gold-line"></div>
+
+<!-- INSTRUCTIONS -->
+<div id="instr-screen" class="screen">
+  <div class="instr-wrap">
+    <div class="instr-title"><em>Como</em> jogar?</div>
+    <div class="instr-sub"><strong>Leia as regras antes de começar!</strong></div>
+    <div class="instr-grid">
+      <div class="instr-card">
+        <div class="instr-icon"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="13" fill="#fdf4d5" stroke="#b8860b" stroke-width="2"/><circle cx="16" cy="16" r="10" fill="none" stroke="#b8860b" stroke-width="1.5"/><line x1="16" y1="7" x2="16" y2="16" stroke="#b8860b" stroke-width="2.2" stroke-linecap="round"/><line x1="16" y1="16" x2="22" y2="19" stroke="#9a3c18" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="1.8" fill="#9a3c18"/><line x1="16" y1="4" x2="16" y2="6" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="26" x2="16" y2="28" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/><line x1="4" y1="16" x2="6" y2="16" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/><line x1="26" y1="16" x2="28" y2="16" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="instr-card-title">Cronômetro por pergunta</div>
+        <div class="instr-card-desc">Cada pergunta tem <strong>20 segundos</strong>. Responder mais rápido vale mais pontos!</div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-icon"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32"><path d="M16 3 L19.5 11.5 L29 12.5 L22 19 L24 28.5 L16 24 L8 28.5 L10 19 L3 12.5 L12.5 11.5 Z" fill="#e8c84a" stroke="#b8860b" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 7 L18.5 13.5 L25.5 14.2 L20.5 18.8 L22 25.5 L16 22 L10 25.5 L11.5 18.8 L6.5 14.2 L13.5 13.5 Z" fill="#fdf4d5" opacity="0.5"/></svg></div>
+        <div class="instr-card-title">Pontuação por velocidade</div>
+        <div class="instr-card-desc">0–5s → <strong>10 pts</strong> &nbsp;|&nbsp; 5–10s → <strong>7 pts</strong><br>10–15s → <strong>5 pts</strong> &nbsp;|&nbsp; 15–20s → <strong>3 pts</strong></div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-icon"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#fdf4d5" stroke="#b8860b" stroke-width="1.8"/><circle cx="11" cy="11" r="2.5" fill="#9a3c18"/><circle cx="21" cy="11" r="2.5" fill="#b8860b"/><circle cx="11" cy="21" r="2.5" fill="#b8860b"/><circle cx="21" cy="21" r="2.5" fill="#9a3c18"/><circle cx="16" cy="16" r="2.5" fill="#6b5240"/></svg></div>
+        <div class="instr-card-title">Modos de jogo</div>
+        <div class="instr-card-desc"><strong>Sequencial:</strong> grupos revezam em ordem.<br><strong>Aleatório:</strong> sorteio a cada rodada.<br><strong>Professor:</strong> o professor escolhe quem responde.</div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-icon"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect x="3" y="8" width="26" height="20" rx="3" fill="#fdf4d5" stroke="#b8860b" stroke-width="1.8"/><rect x="7" y="4" width="3" height="8" rx="1.5" fill="#9a3c18"/><rect x="22" y="4" width="3" height="8" rx="1.5" fill="#9a3c18"/><line x1="3" y1="15" x2="29" y2="15" stroke="#b8860b" stroke-width="1.3"/><rect x="8" y="19" width="4" height="4" rx="1" fill="#b8860b" opacity="0.6"/><rect x="14" y="19" width="4" height="4" rx="1" fill="#b8860b" opacity="0.6"/><rect x="20" y="19" width="4" height="4" rx="1" fill="#b8860b" opacity="0.6"/></svg></div>
+        <div class="instr-card-title">30 perguntas</div>
+        <div class="instr-card-desc">São 30 perguntas sobre Imperialismo e 2ª Revolução Industrial. Placar parcial aparece após cada pergunta.</div>
+      </div>
+    </div>
+    <div class="instr-highlight">
+      <strong>Desempate:</strong> Se dois ou mais grupos terminarem com a mesma pontuação, uma <strong>Pergunta de Aproximação</strong> decide o vencedor quem chegar mais perto do número correto leva o título!
+    </div>
+    <button class="start-btn" onclick="showSc('setup-screen')">
+      Entendi, vamos configurar! <em>→</em>
+    </button>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div id="setup-screen" class="screen hidden">
+  <div class="setup-wrap">
+    <div class="page-title">Configurar partida</div>
+    <div class="page-sub">Defina grupos, nomes e modo de jogo</div>
+
+    <div class="card">
+      <span class="form-lbl">Número de grupos</span>
+      <div class="num-row" id="num-btns">
+        <button class="num-btn" data-n="2">2</button>
+        <button class="num-btn active" data-n="3">3</button>
+        <button class="num-btn" data-n="4">4</button>
+        <button class="num-btn" data-n="5">5</button>
+        <button class="num-btn" data-n="6">6</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="form-lbl">Modo de jogo</span>
+      <div class="mode-row">
+        <button class="mode-btn active" data-mode="sequential"><svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="vertical-align:middle;margin-right:4px"><rect x="2" y="3" width="14" height="3" rx="1.5" fill="currentColor" opacity="0.9"/><rect x="2" y="7.5" width="10" height="3" rx="1.5" fill="currentColor" opacity="0.65"/><rect x="2" y="12" width="7" height="3" rx="1.5" fill="currentColor" opacity="0.45"/></svg> Sequencial</button>
+        <button class="mode-btn" data-mode="random"><svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="vertical-align:middle;margin-right:4px"><rect x="2" y="2" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.9"/><rect x="10" y="2" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="2" y="10" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="10" y="10" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.9"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/></svg> Aleatório</button>
+        <button class="mode-btn" data-mode="teacher"><svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="vertical-align:middle;margin-right:4px"><rect x="1" y="5" width="16" height="10" rx="2" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="8" x2="13" y2="8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="5" y1="11" x2="10" y2="11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><polygon points="8,1 10,1 9,4" fill="currentColor"/></svg> Professor</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="form-lbl">Nome dos grupos</span>
+      <div class="group-inputs" id="group-inputs"></div>
+    </div>
+
+    <button class="start-btn" onclick="startGame()">
+      Iniciar o Quiz!</em>
+    </button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="game-screen" class="screen hidden">
+  <div class="game-wrap">
+    <div class="game-hbar">
+      <div class="q-ctr" id="q-ctr">Pergunta 1 de 30</div>
+      <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:3.33%"></div></div>
+      <div class="timer-wrap" id="timer-wrap">
+        <div class="timer-ring">
+          <svg viewBox="0 0 22 22"><circle class="timer-bg" cx="11" cy="11" r="8.5"/><circle class="timer-fg" id="timer-fg" cx="11" cy="11" r="8.5" stroke-dasharray="53.4" stroke-dashoffset="0"/></svg>
+        </div>
+        <span id="timer-val">20</span>
+      </div>
+      <div class="scores-mini" id="scores-mini"></div>
+    </div>
+    <div id="teacher-sel" class="teacher-sel hidden"></div>
+    <div id="turn-banner" class="turn-banner">
+      <span id="turn-av"></span>
+      <div>
+        <div class="turn-lbl">Vez de responder</div>
+        <div class="turn-nm" id="turn-nm">Grupo 1</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-badge" id="q-badge">Pergunta 1</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts-grid" id="opts-grid"></div>
+      <div class="fb-box" id="fb-box"></div>
+      <button class="nxt-btn" id="nxt-btn" onclick="nextStep()">Ver placar <em>→</em></button>
+    </div>
+  </div>
+</div>
+
+<!-- RANKING -->
+<div id="ranking-screen" class="screen hidden">
+  <div class="rank-wrap">
+    <div class="rank-head">
+      <div class="rank-title"><em>Placar</em> atual</div>
+      <div class="rank-after" id="rank-after">Após a pergunta 1 de 30</div>
+    </div>
+    <div id="rank-list"></div>
+    <button class="cont-btn" id="cont-btn" onclick="nextQuestion()">Próxima pergunta <em>→</em></button>
+  </div>
+</div>
+
+<!-- PODIUM -->
+<div id="podium-screen" class="screen hidden">
+  <div class="confetti-c" id="confetti"></div>
+  <div class="pod-title"><em>Resultado</em> Final</div>
+  <div class="pod-sub">Parabéns a todos os grupos! <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" style="vertical-align:middle"><circle cx="10" cy="10" r="8.5" fill="#e8c84a" stroke="#b8860b" stroke-width="1"/><path d="M6 10.5 L8.5 13 L14 7.5" stroke="#6b3a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="pod-wrap" id="pod-wrap"></div>
+  <div class="rest-lst" id="rest-lst"></div>
+  <button class="play-btn" onclick="resetGame()"><em>↺</em> Jogar novamente</button>
+</div>
+
+<!-- TIEBREAKER -->
+<div id="tiebreaker-screen" class="screen hidden">
+  <div class="tb-screen-wrap">
+    <div class="tb-badge"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" style="vertical-align:middle;margin-right:5px"><path d="M10 2 L10 18 M2 10 L18 10" stroke="white" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="10" r="7" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/></svg> DESEMPATE — Pergunta de Aproximação</div>
+    <div class="tb-title">Quem chega <em>mais perto</em>?</div>
+    <div class="tb-desc" id="tb-desc">Os grupos abaixo empataram. Digitem um número: quem chegar mais perto da resposta correta vence!</div>
+    <div class="tb-q-card">
+      <div class="tb-q-text" id="tb-q-text"></div>
+      <div class="tb-groups" id="tb-groups"></div>
+    </div>
+    <button class="tb-submit-btn" id="tb-submit-btn" onclick="submitTiebreaker()">Revelar resultado </button>
+    <div id="tb-result" style="display:none;margin-top:1rem;">
+      <div class="tb-result-card">
+        <div class="tb-result-title" style="margin-bottom:0.5rem;font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--dark);"> Resultado do Desempate</div>
+        <div class="tb-answer-reveal" id="tb-answer-reveal"></div>
+        <div id="tb-res-rows"></div>
+        <button class="cont-btn" style="margin-top:1rem;" onclick="showPodium()">Ver pódio final <em>→</em></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CHARACTERS (SVG cartoon style) ── */
+const CHARS = [
+  /* 0 – Leão */
+  /* 0 – Leão */
+  `<svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg">
+    <!-- body -->
+    <rect x="12" y="38" width="24" height="18" rx="5" fill="#d4760a"/>
+    <rect x="15" y="38" width="2.5" height="17" rx="1.2" fill="#b85c00" opacity=".45"/>
+    <rect x="22.7" y="38" width="2.5" height="17" rx="1.2" fill="#b85c00" opacity=".45"/>
+    <rect x="30.5" y="38" width="2.5" height="17" rx="1.2" fill="#b85c00" opacity=".45"/>
+    <!-- mane -->
+    <circle cx="24" cy="21" r="14" fill="#c87010"/>
+    <!-- face -->
+    <circle cx="24" cy="22" r="10.5" fill="#f5c84a"/>
+    <!-- ears -->
+    <circle cx="12" cy="10" r="4.5" fill="#c87010"/>
+    <circle cx="12" cy="10" r="2.8" fill="#f5c84a"/>
+    <circle cx="36" cy="10" r="4.5" fill="#c87010"/>
+    <circle cx="36" cy="10" r="2.8" fill="#f5c84a"/>
+    <!-- eyes -->
+    <circle cx="19.5" cy="20" r="3.2" fill="white"/>
+    <circle cx="28.5" cy="20" r="3.2" fill="white"/>
+    <circle cx="20" cy="20.5" r="1.9" fill="#2a1500"/>
+    <circle cx="29" cy="20.5" r="1.9" fill="#2a1500"/>
+    <circle cx="20.7" cy="19.8" r=".7" fill="white"/>
+    <circle cx="29.7" cy="19.8" r=".7" fill="white"/>
+    <!-- muzzle -->
+    <ellipse cx="24" cy="25.5" rx="4.5" ry="3.2" fill="#e8a840"/>
+    <circle cx="24" cy="24.5" r="1.2" fill="#a05010"/>
+    <!-- mouth -->
+    <path d="M20.5 27.5 Q24 30.5 27.5 27.5" stroke="#a05010" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <!-- whisker dots -->
+    <circle cx="17" cy="25" r=".8" fill="#a05010" opacity=".5"/>
+    <circle cx="14.5" cy="26" r=".8" fill="#a05010" opacity=".5"/>
+    <circle cx="31" cy="25" r=".8" fill="#a05010" opacity=".5"/>
+    <circle cx="33.5" cy="26" r=".8" fill="#a05010" opacity=".5"/>
+  </svg>`,
+
+  /* 1 – Robô */
+  `<svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg">
+    <!-- body -->
+    <rect x="11" y="38" width="26" height="18" rx="5" fill="#5878a8"/>
+    <rect x="14" y="38" width="2.5" height="17" rx="1.2" fill="#3858a0" opacity=".45"/>
+    <rect x="22.7" y="38" width="2.5" height="17" rx="1.2" fill="#3858a0" opacity=".45"/>
+    <rect x="31.5" y="38" width="2.5" height="17" rx="1.2" fill="#3858a0" opacity=".45"/>
+    <!-- antenna -->
+    <line x1="24" y1="7" x2="24" y2="12" stroke="#8898b8" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="24" cy="5.5" r="2.8" fill="#f0a020"/>
+    <!-- head -->
+    <rect x="8" y="12" width="32" height="25" rx="7" fill="#b0c4d8"/>
+    <!-- screen visor -->
+    <rect x="12" y="16" width="24" height="13" rx="4" fill="#1a2a4a"/>
+    <!-- left eye -->
+    <rect x="14.5" y="18.5" width="8" height="8" rx="2.5" fill="#2a70f0"/>
+    <circle cx="18.5" cy="22.5" r="2.5" fill="white" opacity=".9"/>
+    <circle cx="19.2" cy="21.8" r=".9" fill="#1a50d0"/>
+    <!-- right eye -->
+    <rect x="25.5" y="18.5" width="8" height="8" rx="2.5" fill="#2a70f0"/>
+    <circle cx="29.5" cy="22.5" r="2.5" fill="white" opacity=".9"/>
+    <circle cx="30.2" cy="21.8" r=".9" fill="#1a50d0"/>
+    <!-- mouth grill -->
+    <rect x="15" y="31" width="18" height="4" rx="2" fill="#8898b8"/>
+    <rect x="17" y="32" width="2" height="2" rx=".6" fill="#c8d8e8"/>
+    <rect x="21" y="32" width="2" height="2" rx=".6" fill="#c8d8e8"/>
+    <rect x="25" y="32" width="2" height="2" rx=".6" fill="#c8d8e8"/>
+    <rect x="29" y="32" width="2" height="2" rx=".6" fill="#c8d8e8"/>
+  </svg>`,
+
+  /* 2 – Raposa */
+  `<svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg">
+    <!-- body -->
+    <rect x="11" y="38" width="26" height="18" rx="5" fill="#d84010"/>
+    <rect x="14" y="38" width="2.5" height="17" rx="1.2" fill="#b02800" opacity=".45"/>
+    <rect x="22.7" y="38" width="2.5" height="17" rx="1.2" fill="#b02800" opacity=".45"/>
+    <rect x="31.5" y="38" width="2.5" height="17" rx="1.2" fill="#b02800" opacity=".45"/>
+    <!-- ears (triangles) -->
+    <polygon points="10,18 6,4 17,14" fill="#d84010"/>
+    <polygon points="10,17 8,6 15,13" fill="#f8c8b0" opacity=".85"/>
+    <polygon points="38,18 42,4 31,14" fill="#d84010"/>
+    <polygon points="38,17 40,6 33,13" fill="#f8c8b0" opacity=".85"/>
+    <!-- head -->
+    <circle cx="24" cy="23" r="14" fill="#e8601a"/>
+    <!-- muzzle -->
+    <ellipse cx="24" cy="27" rx="8.5" ry="6.5" fill="#f8e0d0"/>
+    <!-- eyes -->
+    <circle cx="18.5" cy="20" r="3.2" fill="white"/>
+    <circle cx="29.5" cy="20" r="3.2" fill="white"/>
+    <circle cx="19" cy="20.5" r="1.9" fill="#1a0e05"/>
+    <circle cx="30" cy="20.5" r="1.9" fill="#1a0e05"/>
+    <circle cx="19.7" cy="19.8" r=".7" fill="white"/>
+    <circle cx="30.7" cy="19.8" r=".7" fill="white"/>
+    <!-- nose -->
+    <ellipse cx="24" cy="25.5" rx="1.8" ry="1.2" fill="#a02000"/>
+    <!-- mouth -->
+    <path d="M21 27.5 Q24 30 27 27.5" stroke="#a02000" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <!-- stripe on forehead -->
+    <path d="M24 9 Q24 15 24 17" stroke="#f8e0d0" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+  </svg>`,
+
+  /* 3 – Sapo */
+  `<svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg">
+    <!-- body -->
+    <rect x="11" y="38" width="26" height="18" rx="5" fill="#28902a"/>
+    <rect x="14" y="38" width="2.5" height="17" rx="1.2" fill="#186018" opacity=".45"/>
+    <rect x="22.7" y="38" width="2.5" height="17" rx="1.2" fill="#186018" opacity=".45"/>
+    <rect x="31.5" y="38" width="2.5" height="17" rx="1.2" fill="#186018" opacity=".45"/>
+    <!-- head -->
+    <ellipse cx="24" cy="26" rx="15" ry="12.5" fill="#38b040"/>
+    <!-- bulging eyes on top -->
+    <circle cx="14" cy="14" r="6.5" fill="#38b040"/>
+    <circle cx="34" cy="14" r="6.5" fill="#38b040"/>
+    <circle cx="14" cy="14" r="5" fill="white"/>
+    <circle cx="34" cy="14" r="5" fill="white"/>
+    <circle cx="14.5" cy="14.5" r="3" fill="#1a3a10"/>
+    <circle cx="34.5" cy="14.5" r="3" fill="#1a3a10"/>
+    <circle cx="15.4" cy="13.6" r="1" fill="white"/>
+    <circle cx="35.4" cy="13.6" r="1" fill="white"/>
+    <!-- belly -->
+    <ellipse cx="24" cy="29" rx="10.5" ry="7" fill="#80d888"/>
+    <!-- big smile -->
+    <path d="M14 28 Q24 37 34 28" stroke="#186018" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- nostrils -->
+    <circle cx="21.5" cy="24" r="1.1" fill="#186018" opacity=".6"/>
+    <circle cx="26.5" cy="24" r="1.1" fill="#186018" opacity=".6"/>
+  </svg>`,
+
+  /* 4 – Coruja */
+  `<svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg">
+    <!-- body -->
+    <rect x="11" y="38" width="26" height="18" rx="5" fill="#8a5820"/>
+    <rect x="14" y="38" width="2.5" height="17" rx="1.2" fill="#6a3800" opacity=".45"/>
+    <rect x="22.7" y="38" width="2.5" height="17" rx="1.2" fill="#6a3800" opacity=".45"/>
+    <rect x="31.5" y="38" width="2.5" height="17" rx="1.2" fill="#6a3800" opacity=".45"/>
+    <!-- head -->
+    <circle cx="24" cy="22" r="15.5" fill="#b07838"/>
+    <!-- ear tufts -->
+    <polygon points="14,10 11,2 18,8" fill="#b07838"/>
+    <polygon points="34,10 37,2 30,8" fill="#b07838"/>
+    <polygon points="14,9 12,4 17,8" fill="#c89050" opacity=".7"/>
+    <polygon points="34,9 36,4 31,8" fill="#c89050" opacity=".7"/>
+    <!-- face disc -->
+    <ellipse cx="24" cy="23" rx="12.5" ry="11" fill="#e0b878"/>
+    <!-- eyes -->
+    <circle cx="18" cy="20.5" r="6" fill="white"/>
+    <circle cx="30" cy="20.5" r="6" fill="white"/>
+    <circle cx="18" cy="20.5" r="4.5" fill="#e09020"/>
+    <circle cx="30" cy="20.5" r="4.5" fill="#e09020"/>
+    <circle cx="18.5" cy="21" r="2.5" fill="#1a0e05"/>
+    <circle cx="30.5" cy="21" r="2.5" fill="#1a0e05"/>
+    <circle cx="19.4" cy="20.1" r=".9" fill="white"/>
+    <circle cx="31.4" cy="20.1" r=".9" fill="white"/>
+    <!-- beak -->
+    <polygon points="22,28 24,32 26,28" fill="#d87020"/>
+  </svg>`,
+
+  /* 5 – Pinguim */
+  `<svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg">
+    <!-- body -->
+    <rect x="11" y="38" width="26" height="18" rx="5" fill="#18283a"/>
+    <rect x="14" y="38" width="2.5" height="17" rx="1.2" fill="#0a1828" opacity=".45"/>
+    <rect x="22.7" y="38" width="2.5" height="17" rx="1.2" fill="#0a1828" opacity=".45"/>
+    <rect x="31.5" y="38" width="2.5" height="17" rx="1.2" fill="#0a1828" opacity=".45"/>
+    <!-- head -->
+    <circle cx="24" cy="20" r="14.5" fill="#18283a"/>
+    <!-- white face -->
+    <ellipse cx="24" cy="22" rx="9.5" ry="11.5" fill="white"/>
+    <!-- eyes -->
+    <circle cx="18.5" cy="16" r="4" fill="white"/>
+    <circle cx="29.5" cy="16" r="4" fill="white"/>
+    <circle cx="19" cy="16.5" r="2.4" fill="#0a1828"/>
+    <circle cx="30" cy="16.5" r="2.4" fill="#0a1828"/>
+    <circle cx="19.9" cy="15.6" r=".85" fill="white"/>
+    <circle cx="30.9" cy="15.6" r=".85" fill="white"/>
+    <!-- beak -->
+    <polygon points="21.5,24 24,28.5 26.5,24" fill="#f09020"/>
+    <!-- blush -->
+    <circle cx="15" cy="22" r="2.5" fill="#ff9090" opacity=".35"/>
+    <circle cx="33" cy="22" r="2.5" fill="#ff9090" opacity=".35"/>
+  </svg>`,
+];
+
+const LTS = ['A','B','C','D'];
+
+const QS = [
+  {q:"O que foi a Segunda Revolução Industrial?",o:["Processo de desenvolvimento industrial na 2ª metade do século XIX com aço, petróleo e eletricidade","Revolução política que derrubou monarquias europeias","Movimento artístico que surgiu na França no século XIX","Processo de industrialização que ocorreu apenas na Inglaterra"],a:0},
+  {q:"O que é capitalismo financeiro (ou monopolista)?",o:["Sistema em que pequenas empresas dominam o mercado","Sistema marcado pelo domínio de grandes conglomerados e controle de bancos sobre atividades comerciais","Sistema baseado na livre concorrência entre empresas","Modelo econômico socialista adotado pela Europa"],a:1},
+  {q:"O que causou a primeira grande depressão do capitalismo (1873–1896)?",o:["Uma guerra mundial que destruiu a produção industrial","Crise de superprodução: os mercados não conseguiram absorver os produtos fabricados","A abolição da escravatura nas colônias americanas","A queda dos preços do petróleo no mercado internacional"],a:1},
+  {q:"O que é neocolonialismo?",o:["Retorno ao sistema colonial dos séculos XV e XVI","Dominação econômica, política, territorial, social e cultural exercida pelas potências industriais sobre outros povos","Movimento de independência das colônias africanas","Sistema de comércio livre entre nações europeias e africanas"],a:1},
+  {q:"O que é o 'darwinismo social'?",o:["Teoria científica de Charles Darwin sobre evolução das espécies","Teoria que defendia a superioridade de alguns povos sobre outros, usada para justificar o imperialismo","Movimento filosófico que defendia a igualdade entre as raças","Corrente artística inspirada na natureza e nos animais"],a:1},
+  {q:"Quem convocou a Conferência de Berlim e em que ano?",o:["Napoleon III, em 1870","Otto von Bismarck, chanceler alemão, em 1884","Cecil Rhodes, empresário inglês, em 1890","Rainha Vitória da Inglaterra, em 1880"],a:1},
+  {q:"Qual foi o principal resultado da Conferência de Berlim?",o:["A criação da Liga das Nações","A divisão fragmentada do território africano sem considerar aspectos culturais e identitários dos povos","O fim do tráfico de escravizados na África","A independência política de vários países africanos"],a:1},
+  {q:"Como a Inglaterra geralmente administrava suas colônias africanas?",o:["Por controle direto e intervenção militar constante","Por colonização indireta, com membros do governo como intermediários entre empresas britânicas e governos locais","Entregando a administração total às elites locais sem interferência","Estabelecendo repúblicas independentes ligadas à Coroa britânica"],a:1},
+  {q:"O que foi o Congo Belga sob o rei Leopoldo II?",o:["Um exemplo de colonização pacífica e humanitária","Uma das dominações mais violentas da história, com punições brutais e exploração de borracha e marfim","Uma colônia com autonomia política e econômica garantida","Uma região que resistiu com sucesso à colonização europeia"],a:1},
+  {q:"Qual foi a imposição cultural da França na Argélia?",o:["Incentivo às línguas e religiões locais","Imposição do francês como língua oficial, proibição de livros em idiomas nativos e estímulo para abandonar tradições religiosas","Criação de universidades que ensinavam a história africana","Reconhecimento da cultura berbere como patrimônio nacional"],a:1},
+  {q:"O que é a Doutrina Monroe?",o:["Política britânica de domínio sobre a América do Norte","Política externa dos EUA de 1823 baseada na ideia de 'América para os americanos', defendendo autonomia do continente","Tratado de paz entre EUA e Espanha após a Guerra Hispano-Americana","Lei que proibia a imigração europeia para os Estados Unidos"],a:1},
+  {q:"O que foi a política do 'big stick' do presidente Theodore Roosevelt?",o:["Política de cooperação econômica e diplomacia com a América Latina","Política de dominação política com uso da força militar para defender interesses americanos no continente","Lei de proteção ambiental criada nos EUA no início do século XX","Sistema de comércio preferencial entre EUA e países caribenhos"],a:1},
+  {q:"O que foi a Emenda Platt imposta a Cuba?",o:["Lei que garantia a independência plena de Cuba dos Estados Unidos","Cláusula constitucional que permitia aos EUA intervir nos assuntos internos de Cuba e estabelecer a base de Guantánamo","Acordo comercial entre Cuba e Espanha após a independência","Emenda que aboliu a escravidão em Cuba em 1886"],a:1},
+  {q:"O que foi a Belle Époque?",o:["Período de guerras e crises econômicas na Europa do século XIX","Período das últimas décadas do século XIX até 1914, marcado por descobertas científicas, otimismo e prosperidade","Movimento de resistência dos trabalhadores contra o capitalismo industrial","Nome dado à fase de colonização europeia da África e da Ásia"],a:1},
+  {q:"Qual foi a primeira Exposição Universal e onde ocorreu?",o:["Em Paris, em 1889, com a inauguração da Torre Eiffel","Em Londres, em 1851, com a inauguração do Palácio de Cristal","Em Filadélfia, em 1876, onde o telefone de Bell foi apresentado","Em Nova York, em 1900, com exibição dos filmes dos Irmãos Lumière"],a:1},
+  {q:"O que é o movimento Impressionista?",o:["Movimento que valorizava o realismo acadêmico e pinturas em ambientes fechados","Movimento iniciado na França que retratava a vida cotidiana com cores vivas e pinceladas soltas ao ar livre","Movimento que usava formas geométricas para representar a realidade","Movimento que exaltava a tecnologia e a velocidade das máquinas"],a:1},
+  {q:"Quem é considerado o precursor do Expressionismo?",o:["Claude Monet","Pablo Picasso","Edvard Munch","Gustav Klimt"],a:2},
+  {q:"O que caracteriza o estilo Cubista?",o:["Uso de cores frias, linhas ondulantes e formas orgânicas da natureza","Uso de cones, esferas, cilindros e triângulos para representar a realidade com múltiplas perspectivas","Representação da emoção humana com intensidade cromática e sem perspectiva tradicional","Pinturas realistas ao ar livre com foco na iluminação solar"],a:1},
+  {q:"O que é a Art Nouveau?",o:["Estilo que exaltava o progresso tecnológico e a velocidade","Estilo artístico com linhas ondulantes, formas orgânicas da natureza e uso de vidro, ferro e madeira","Movimento que defendia a volta ao realismo clássico europeu","Estilo abstrato que surgiu nos Estados Unidos no início do século XX"],a:1},
+  {q:"Qual foi a descoberta de Pierre e Marie Curie em 1903?",o:["A teoria da relatividade","A radioatividade","A vacina antirrábica","A psicanálise"],a:1},
+  {q:"Como as cidades se transformaram durante a Segunda Revolução Industrial?",o:["Tornaram-se menos populosas pela migração para o campo","Cresceram horizontalmente com novos transportes e verticalmente com novos materiais de construção","Perderam importância econômica para as zonas rurais","Foram destruídas pelos conflitos militares entre potências industriais"],a:1},
+  {q:"Qual foi o impacto do cinema nos primeiros espectadores?",o:["Foi completamente ignorado pelo público europeu do século XIX","Causou espanto alguns fugiram achando que um trem real invadiria a sala de exibição","Foi usado exclusivamente como ferramenta educacional nas escolas","Tornou-se imediatamente popular como entretenimento das elites"],a:1},
+  {q:"Quais foram as principais consequências econômicas do imperialismo na África?",o:["Desenvolvimento local com criação de indústrias africanas autossuficientes","Exploração mineral, controle de terras por empresas estrangeiras, eliminação de cultivos de subsistência e pobreza persistente","Geração de riqueza redistribuída igualmente entre colonizadores e colonizados","Incentivo ao comércio justo entre Europa e África"],a:1},
+  {q:"Por que a Etiópia conseguiu manter sua independência no século XIX?",o:["Assinou tratado de paz permanente com as potências europeias","Com apoio da França e Rússia, derrotou militarmente os italianos que tentaram ocupar o território em 1895","Era uma ilha inacessível às potências europeias","Fez parte do Império Otomano, que a protegeu da colonização"],a:1},
+  {q:"O que foi o Raj Britânico?",o:["Nome dado à resistência indiana contra a colonização britânica","Período de domínio direto da Coroa britânica sobre a Índia após a Revolta dos Cipaios em 1857","Empresa privada responsável pela colonização da Índia","Tratado de independência entre a Índia e a Grã-Bretanha"],a:1},
+  {q:"O que motivou a Guerra do Ópio (1839–1842)?",o:["Disputa territorial entre China e Japão por ilhas estratégicas","A recusa da China em aceitar o comércio do ópio, que os britânicos usavam para equilibrar as trocas comerciais","A invasão militar da China pela Rússia no norte do país","A disputa entre França e Inglaterra pelo controle dos portos chineses"],a:1},
+  {q:"O que foi a Era Meiji no Japão?",o:["Período de isolamento total do Japão do restante do mundo","Período de modernização, ocidentalização e industrialização do Japão sob o imperador Mutsuhito (1867–1912)","Nome dado à resistência japonesa contra a colonização estadunidense","Fase de decadência econômica do Japão no início do século XX"],a:1},
+  {q:"O que é a 'diáspora negra'?",o:["Movimento de migração voluntária de africanos para a Europa no século XX","A migração forçada de africanos escravizados para diferentes partes do mundo, especialmente o continente americano","Programa de repatriamento de escravizados libertos para a África","O intercâmbio cultural entre países africanos e europeus no período colonial"],a:1},
+  {q:"O que eram os 'caudilhos' na América Espanhola pós-independência?",o:["Líderes religiosos que defendiam os direitos dos povos indígenas","Lideranças políticas e militares que exerciam poder regional, combinando autoridade militar e poder econômico como grandes proprietários de terras","Representantes eleitos democraticamente pelas populações locais","Funcionários enviados pela Espanha para administrar as antigas colônias independentes"],a:1},
+  {q:"Qual foi o impacto da colonização europeia nas fronteiras africanas?",o:["As fronteiras respeitaram as identidades culturais e étnicas dos povos africanos","As fronteiras foram traçadas artificialmente, agrupando etnias rivais em um mesmo território, gerando conflitos que persistem até hoje","As fronteiras foram definidas pelos próprios povos africanos em acordo com os europeus","As fronteiras foram criadas para proteger os povos africanos das disputas entre as potências europeias"],a:1},
+];
+
+let groups=[], scores=[], curQ=0, curG=0, mode='sequential', nG=3, answered=false, waitT=false;
+let timerInterval=null, timerStart=0, TIMER_SECS=20;
+let lastCorrectPos=-1; // track last position of correct answer to avoid repeat
+let tbUsedIdxs=[], tbCurrentIdx=0; // tiebreaker cycling
+
+/* ── TIEBREAKER QUESTIONS ── */
+const TB_QS = [
+  {q:"Em que ano exato foi abolida a escravidão no Brasil?", a:1888},
+  {q:"Em que ano exato ocorreu a Conferência de Berlim, que dividiu a África entre as potências europeias?", a:1884},
+  {q:"Quantos países participaram da Conferência de Berlim em 1884?", a:14},
+  {q:"Em que ano o Japão derrotou a Rússia na Guerra Russo-Japonesa, encerrando o conflito?", a:1905},
+  {q:"Em que ano exato a Índia entrou sob domínio direto da Coroa britânica (início do Raj Britânico)?", a:1858},
+  {q:"Em que ano foi inaugurada a Torre Eiffel, símbolo da Belle Époque?", a:1889},
+  {q:"Em que ano foi inventado o telefone por Alexander Graham Bell?", a:1876},
+  {q:"Em que ano a Etiópia derrotou a Itália na Batalha de Adwa, mantendo sua independência?", a:1896},
+  {q:"Em que ano exato terminou a chamada 'Grande Depressão do capitalismo' que começou em 1873?", a:1896},
+  {q:"Em que ano Marie Curie recebeu seu primeiro Prêmio Nobel (Física)?", a:1903},
+];
+
+let tbQuestion=null, tiedGroupIdxs=[], tbScoresCopy=[];
+
+function renderGInputs(){
+  const c=document.getElementById('group-inputs'); c.innerHTML='';
+  const names=['Leão','Robô','Raposa','Sapo','Coruja','Pinguim'];
+  for(let i=0;i<nG;i++){
+    const r=document.createElement('div'); r.className='g-row';
+    r.innerHTML=`<div class="g-badge">${CHARS[i]}</div><input class="g-input" id="gn${i}" type="text" placeholder="Grupo ${i+1}" value="${names[i]}">`;
+    c.appendChild(r);
+  }
+}
+
+document.querySelectorAll('.num-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.num-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); nG=+b.dataset.n; renderGInputs();
+}));
+document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); mode=b.dataset.mode;
+}));
+renderGInputs();
+
+function startGame(){
+  groups=[]; scores=[];
+  for(let i=0;i<nG;i++){groups.push(document.getElementById('gn'+i).value.trim()||'Grupo '+(i+1)); scores.push(0);}
+  curQ=0; curG=0; answered=false; waitT=mode==='teacher';
+  showSc('game-screen'); renderChips(); setupTSel(); loadQ();
+}
+function showSc(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden')); document.getElementById(id).classList.remove('hidden');}
+
+function renderChips(){
+  const c=document.getElementById('scores-mini'); c.innerHTML='';
+  groups.forEach((g,i)=>{
+    const ch=document.createElement('div'); ch.className='s-chip'; ch.id='chip'+i;
+    ch.innerHTML=`<span>${CHARS[i]}</span><span id="cpts${i}">${scores[i]}</span>`;
+    c.appendChild(ch);
+  });
+}
+function updChips(){document.querySelectorAll('.s-chip').forEach((c,i)=>c.classList.toggle('active-g',i===curG&&!waitT));}
+
+function setupTSel(){
+  const sel=document.getElementById('teacher-sel');
+  const ban=document.getElementById('turn-banner');
+  if(mode==='teacher'){
+    sel.classList.remove('hidden'); ban.style.display='none';
+    sel.innerHTML=`<div class="teacher-sel-lbl"><svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" style="vertical-align:middle;margin-right:4px"><rect x="1" y="5" width="16" height="10" rx="2" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="8" x2="13" y2="8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="5" y1="11" x2="10" y2="11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><polygon points="8,1 10,1 9,4" fill="currentColor"/></svg> Escolha o grupo que vai responder</div>`;
+    groups.forEach((g,i)=>{
+      const btn=document.createElement('button'); btn.className='teacher-sel-btn';
+      btn.innerHTML=`${CHARS[i]} ${g}`;
+      btn.onclick=()=>{curG=i; waitT=false; updChips(); document.querySelectorAll('.opt-btn').forEach(b=>{b.disabled=false; b.style.opacity='1';}); sel.style.opacity='0.4'; startTimer();};
+      sel.appendChild(btn);
+    });
+  } else {sel.classList.add('hidden'); ban.style.display='flex';}
+}
+
+/* ── TIMER ── */
+function startTimer(){
+  stopTimer();
+  timerStart=Date.now();
+  const wrap=document.getElementById('timer-wrap');
+  const val=document.getElementById('timer-val');
+  const fg=document.getElementById('timer-fg');
+  const circ=53.4;
+  wrap.classList.remove('urgent');
+  val.textContent=TIMER_SECS;
+  fg.style.strokeDashoffset='0';
+
+  timerInterval=setInterval(()=>{
+    const elapsed=(Date.now()-timerStart)/1000;
+    const left=Math.max(0,TIMER_SECS-elapsed);
+    val.textContent=Math.ceil(left);
+    fg.style.strokeDashoffset=((elapsed/TIMER_SECS)*circ).toFixed(2);
+    if(left<=5) wrap.classList.add('urgent'); else wrap.classList.remove('urgent');
+    if(left<=0){ stopTimer(); if(!answered) timeOut(); }
+  },100);
+}
+function stopTimer(){
+  if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+}
+function getTimePts(){
+  const elapsed=(Date.now()-timerStart)/1000;
+  if(elapsed<5) return 10;
+  if(elapsed<10) return 7;
+  if(elapsed<15) return 5;
+  return 3;
+}
+function timeOut(){
+  if(answered)return; answered=true;
+  stopTimer();
+  document.querySelectorAll('.opt-btn').forEach((b,i)=>{b.disabled=true; if(i===window._shuffledCorrect)b.classList.add('correct');});
+  const fb=document.getElementById('fb-box');
+  const svgTime=`<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" style="vertical-align:middle;margin-right:5px;flex-shrink:0"><circle cx="10" cy="10" r="9" fill="#c02020" stroke="none"/><line x1="10" y1="5" x2="10" y2="11" stroke="white" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14" r="1.3" fill="white"/></svg>`;
+  fb.className='fb-box fb-wrong show';
+  fb.innerHTML=`${svgTime} <strong>Tempo esgotado!</strong> A resposta correta era: <em>${document.querySelectorAll('.opt-btn')[window._shuffledCorrect].querySelector('span:last-child').textContent}</em>`;
+  document.getElementById('nxt-btn').className='nxt-btn show';
+  advG(); updChips();
+}
+
+/* ── ANSWER SHUFFLE: picks a random position for correct answer, never same as last ── */
+function shuffleOpts(origOpts, origCorrect){
+  const n=origOpts.length;
+  let newCorrectPos;
+  do { newCorrectPos=Math.floor(Math.random()*n); } while(newCorrectPos===lastCorrectPos);
+  lastCorrectPos=newCorrectPos;
+  // build new order: place correct at newCorrectPos, fill rest with wrong options in original order
+  const wrongOpts=origOpts.filter((_,i)=>i!==origCorrect);
+  const newOpts=[];
+  let wi=0;
+  for(let i=0;i<n;i++){
+    if(i===newCorrectPos) newOpts.push(origOpts[origCorrect]);
+    else newOpts.push(wrongOpts[wi++]);
+  }
+  return {opts:newOpts, correct:newCorrectPos};
+}
+
+/* ── TURN OVERLAY (sequential/random only, ~1.8s) ── */
+let turnOverlayTimeout=null;
+function showTurnOverlay(gIdx, onDone){
+  const existing=document.getElementById('turn-overlay-el');
+  if(existing) existing.remove();
+  if(turnOverlayTimeout){clearTimeout(turnOverlayTimeout);turnOverlayTimeout=null;}
+  const ov=document.createElement('div');
+  ov.id='turn-overlay-el';
+  ov.className='turn-overlay';
+  ov.innerHTML=`<div class="turn-overlay-inner">
+    <div class="turn-overlay-lbl">Vez de responder</div>
+    <div class="turn-overlay-char">${CHARS[gIdx]}</div>
+    <div class="turn-overlay-name">${groups[gIdx]}</div>
+    <div class="turn-overlay-action">Prepare-se!</div>
+  </div>`;
+  document.body.appendChild(ov);
+  turnOverlayTimeout=setTimeout(()=>{
+    ov.style.animation='fadeOut 0.3s ease forwards';
+    setTimeout(()=>{ov.remove(); onDone();},300);
+  },1800);
+}
+
+let readingTimeout=null;
+
+function loadQ(){
+  answered=false; waitT=mode==='teacher';
+  const q=QS[curQ];
+  // shuffle options
+  const {opts:shuffledOpts, correct:shuffledCorrect}=shuffleOpts(q.o, q.a);
+
+  document.getElementById('q-ctr').textContent=`Pergunta ${curQ+1} de ${QS.length}`;
+  document.getElementById('prog-fill').style.width=`${((curQ+1)/QS.length)*100}%`;
+  document.getElementById('q-badge').textContent=`Pergunta ${curQ+1}`;
+  document.getElementById('q-text').textContent=q.q;
+  const fb=document.getElementById('fb-box'); fb.className='fb-box'; fb.textContent='';
+  document.getElementById('nxt-btn').className='nxt-btn';
+  const grid=document.getElementById('opts-grid'); grid.innerHTML='';
+
+  document.getElementById('timer-val').textContent=TIMER_SECS;
+  document.getElementById('timer-fg').style.strokeDashoffset='0';
+  document.getElementById('timer-wrap').classList.remove('urgent');
+  document.getElementById('timer-wrap').style.visibility='hidden';
+
+  shuffledOpts.forEach((opt,i)=>{
+    const btn=document.createElement('button'); btn.className='opt-btn';
+    btn.disabled=true; btn.style.opacity='0';
+    btn.innerHTML=`<span class="opt-ltr">${LTS[i]}</span><span>${opt}</span>`;
+    btn.onclick=()=>handleAns(i,shuffledCorrect);
+    grid.appendChild(btn);
+  });
+
+  // also update timeOut to use shuffledCorrect
+  // store on window for timeOut access
+  window._shuffledCorrect=shuffledCorrect;
+
+  if(mode==='teacher'){
+    updTurnBanner(); updChips(); setupTSel();
+    showReadingPhase(q.q, curQ, ()=>revealOptions(shuffledOpts, shuffledCorrect));
+  } else {
+    // show turn overlay first, then reading phase
+    showTurnOverlay(curG, ()=>{
+      updTurnBanner(); updChips(); setupTSel();
+      showReadingPhase(q.q, curQ, ()=>revealOptions(shuffledOpts, shuffledCorrect));
+    });
+  }
+}
+
+function showReadingPhase(qText, qIdx, onDone){
+  // remove any existing overlay
+  const existing=document.querySelector('.reading-overlay');
+  if(existing) existing.remove();
+  if(readingTimeout){clearTimeout(readingTimeout); readingTimeout=null;}
+
+  const READING=5;
+  const circ=2*Math.PI*23; // r=23
+
+  const overlay=document.createElement('div');
+  overlay.className='reading-overlay';
+  overlay.innerHTML=`
+    <div class="reading-q-num">Pergunta ${qIdx+1} de ${QS.length}</div>
+    <div class="reading-q-text">${qText}</div>
+    <div class="reading-countdown">
+      <svg viewBox="0 0 58 58"><circle class="rc-bg" cx="29" cy="29" r="23"/><circle class="rc-fg" id="rc-fg" cx="29" cy="29" r="23" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="0"/></svg>
+      <div class="rc-num" id="rc-num">${READING}</div>
+    </div>
+    <div class="reading-hint">As alternativas aparecerão em instantes…</div>`;
+  document.querySelector('.q-card').appendChild(overlay);
+
+  // animate countdown
+  let elapsed=0;
+  const fg=overlay.querySelector('#rc-fg');
+  const numEl=overlay.querySelector('#rc-num');
+  const interval=setInterval(()=>{
+    elapsed+=0.1;
+    const left=Math.max(0,READING-elapsed);
+    numEl.textContent=Math.ceil(left);
+    fg.style.strokeDashoffset=((elapsed/READING)*circ).toFixed(2);
+    if(elapsed>=READING-0.05) clearInterval(interval);
+  },100);
+
+  readingTimeout=setTimeout(()=>{
+    overlay.classList.add('hide');
+    setTimeout(()=>{
+      overlay.remove();
+      onDone();
+    },350);
+  }, READING*1000);
+}
+
+function revealOptions(opts, correct){
+  // reveal options with stagger
+  document.querySelectorAll('.opt-btn').forEach((btn,i)=>{
+    btn.disabled = (mode==='teacher' && waitT);
+    setTimeout(()=>{
+      btn.style.transition='opacity 0.25s ease, transform 0.25s ease';
+      btn.style.opacity='1';
+      btn.style.transform='translateY(0)';
+    }, i*60);
+    btn.style.transform='translateY(8px)';
+  });
+  // show timer and start it
+  document.getElementById('timer-wrap').style.visibility='visible';
+  if(mode!=='teacher') startTimer();
+}
+
+function updTurnBanner(){
+  document.getElementById('turn-av').innerHTML=CHARS[curG];
+  document.getElementById('turn-nm').textContent=groups[curG];
+}
+
+function handleAns(chosen,correct){
+  if(answered)return; answered=true;
+  stopTimer();
+  const pts=getTimePts();
+  document.querySelectorAll('.opt-btn').forEach((b,i)=>{b.disabled=true; if(i===correct)b.classList.add('correct'); else if(i===chosen&&i!==correct)b.classList.add('wrong');});
+  const fb=document.getElementById('fb-box');
+  const svgOk=`<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" style="vertical-align:middle;margin-right:5px;flex-shrink:0"><circle cx="10" cy="10" r="9" fill="#2d7a2d"/><path d="M5.5 10.5 L8.5 13.5 L14.5 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const svgErr=`<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" style="vertical-align:middle;margin-right:5px;flex-shrink:0"><circle cx="10" cy="10" r="9" fill="#9a3c18"/><path d="M6.5 6.5 L13.5 13.5 M13.5 6.5 L6.5 13.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+  if(chosen===correct){
+    scores[curG]+=pts;
+    fb.className='fb-box fb-correct show';
+    fb.innerHTML=`${svgOk} <strong>Correto!</strong> <span class="speed-badge">+${pts} pts</span> para ${groups[curG]}!`;
+    const cp=document.getElementById('cpts'+curG); if(cp) cp.textContent=scores[curG];
+  } else {
+    fb.className='fb-box fb-wrong show';
+    fb.innerHTML=`${svgErr} <strong>Errou!</strong> A resposta correta era: <em>${QS[curQ].o[correct]}</em>`;
+  }
+  document.getElementById('nxt-btn').className='nxt-btn show';
+  advG(); updChips();
+}
+
+function advG(){
+  const p=curG;
+  if(mode==='sequential') curG=(curG+1)%nG;
+  else if(mode==='random'){let n,t=0; do{n=Math.floor(Math.random()*nG);t++;}while(n===p&&nG>1&&t<20); curG=n;}
+}
+
+function nextStep(){showRank();}
+
+function showRank(){
+  const isLast=curQ>=QS.length-1;
+  document.getElementById('rank-after').textContent=`Após a pergunta ${curQ+1} de ${QS.length}`;
+  document.getElementById('cont-btn').innerHTML=isLast?'Ver resultado final <em>→</em>':'Próxima pergunta <em>→</em>';
+  const sorted=[...groups.map((g,i)=>({name:g,score:scores[i],char:CHARS[i]}))].sort((a,b)=>b.score-a.score);
+  const list=document.getElementById('rank-list'); list.innerHTML='';
+  sorted.forEach((item,r)=>{
+    const el=document.createElement('div'); el.className='rank-item '+(r===0?'rk1':r===1?'rk2':r===2?'rk3':'');
+    el.style.animationDelay=(r*0.08)+'s';
+    const medals=[
+      `<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><circle cx="14" cy="14" r="12" fill="#e8c84a" stroke="#b8860b" stroke-width="1.5"/><text x="14" y="19" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" font-weight="900" fill="#6b3a00">1</text></svg>`,
+      `<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><circle cx="14" cy="14" r="12" fill="#c8c0b4" stroke="#9a9088" stroke-width="1.5"/><text x="14" y="19" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" font-weight="900" fill="#3d2b1a">2</text></svg>`,
+      `<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><circle cx="14" cy="14" r="12" fill="#d4865a" stroke="#a0522a" stroke-width="1.5"/><text x="14" y="19" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" font-weight="900" fill="#fff">3</text></svg>`
+    ];
+    const md=r<3?medals[r]:`<span style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--text3)">#${r+1}</span>`;
+    el.innerHTML=`<div class="rank-pos">${md}</div><div class="rank-av">${item.char}</div><div class="rank-nm">${item.name}</div><div class="rank-pts">${item.score} pts</div>`;
+    list.appendChild(el);
+  });
+  showSc('ranking-screen');
+}
+
+function nextQuestion(){
+  curQ++;
+  if(curQ>=QS.length){ checkTiebreaker(); return; }
+  showSc('game-screen');
+  if(mode==='teacher'){waitT=true; document.getElementById('teacher-sel').style.opacity='1';}
+  loadQ();
+}
+
+/* ── TIEBREAKER LOGIC ── */
+function checkTiebreaker(){
+  const maxScore=Math.max(...scores);
+  const tiedIdxs=scores.map((s,i)=>s===maxScore?i:-1).filter(i=>i>=0);
+  if(tiedIdxs.length>1){
+    tiedGroupIdxs=tiedIdxs;
+    tbScoresCopy=[...scores];
+    tbUsedIdxs=[]; // reset used questions
+    showTiebreaker();
+  } else {
+    showPodium();
+  }
+}
+
+function showTiebreaker(){
+  // pick next unused TB question
+  const unused=TB_QS.map((_,i)=>i).filter(i=>!tbUsedIdxs.includes(i));
+  if(unused.length===0){
+    // all TB questions exhausted → reaction-time tiebreaker
+    showReactionTiebreaker();
+    return;
+  }
+  const idx=unused[Math.floor(Math.random()*unused.length)];
+  tbUsedIdxs.push(idx);
+  tbQuestion=TB_QS[idx];
+  document.getElementById('tb-q-text').textContent=tbQuestion.q;
+  const desc=document.getElementById('tb-desc');
+  const names=tiedGroupIdxs.map(i=>groups[i]).join(', ');
+  desc.textContent=`${names} empataram! Digitem um número: quem chegar mais perto da resposta correta vence!`;
+  const gr=document.getElementById('tb-groups'); gr.innerHTML='';
+  tiedGroupIdxs.forEach(i=>{
+    const row=document.createElement('div'); row.className='tb-group-row';
+    row.innerHTML=`${CHARS[i]}<span class="tb-group-name">${groups[i]}</span><input class="tb-input" id="tb-inp-${i}" type="number" placeholder="Seu número...">`;
+    gr.appendChild(row);
+  });
+  document.getElementById('tb-submit-btn').style.display='block';
+  document.getElementById('tb-result').style.display='none';
+  showSc('tiebreaker-screen');
+}
+
+/* ── DICE TIEBREAKER: each tied group rolls a die, highest wins ── */
+function showReactionTiebreaker(){
+  const names=tiedGroupIdxs.map(i=>groups[i]).join(' e ');
+  const wrap=document.querySelector('.tb-screen-wrap');
+
+  // SVG faces for a die (dots layout per face 1–6)
+  const DICE_DOTS={
+    1:[[50,50]],
+    2:[[25,25],[75,75]],
+    3:[[25,25],[50,50],[75,75]],
+    4:[[25,25],[75,25],[25,75],[75,75]],
+    5:[[25,25],[75,25],[50,50],[25,75],[75,75]],
+    6:[[25,22],[75,22],[25,50],[75,50],[25,78],[75,78]]
+  };
+  function diceSVG(n,size=72,color='var(--gold)'){
+    const dots=DICE_DOTS[n].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="7" fill="${color}"/>`).join('');
+    return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="92" height="92" rx="18" fill="var(--gold-pale)" stroke="${color}" stroke-width="4"/>
+      ${dots}
+    </svg>`;
+  }
+
+  wrap.innerHTML=`
+    <div class="tb-badge"><svg viewBox="0 0 20 20" fill="none" width="14" height="14" style="vertical-align:middle;margin-right:5px"><rect x="2" y="2" width="16" height="16" rx="3.5" stroke="white" stroke-width="1.8" fill="none"/><circle cx="6.5" cy="6.5" r="1.5" fill="white"/><circle cx="13.5" cy="13.5" r="1.5" fill="white"/><circle cx="13.5" cy="6.5" r="1.5" fill="white"/><circle cx="6.5" cy="13.5" r="1.5" fill="white"/></svg> DESEMPATE FINAL — Sorteio por Dado</div>
+    <div class="tb-title">A sorte decide! <em>Role o dado</em></div>
+    <div class="tb-desc">${names} continuam empatados! Cada grupo rola um dado — quem tirar o número mais alto vence. Em caso de nova igualdade, rolam novamente.</div>
+    <div id="dice-area" style="display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;margin:1.8rem 0;"></div>
+    <button id="roll-btn" class="tb-submit-btn" style="min-width:200px;margin:0 auto;display:block;">🎲 Rolar os dados!</button>
+    <div id="dice-result" style="display:none;margin-top:1.4rem;"></div>
+  `;
+  showSc('tiebreaker-screen');
+
+  const diceArea=document.getElementById('dice-area');
+  const rollBtn=document.getElementById('roll-btn');
+  const resultEl=document.getElementById('dice-result');
+
+  // Build one dice card per tied group
+  tiedGroupIdxs.forEach(i=>{
+    const card=document.createElement('div');
+    card.id='dice-card-'+i;
+    card.style.cssText='display:flex;flex-direction:column;align-items:center;gap:0.5rem;background:#fff;border:1.5px solid var(--border2);border-radius:14px;padding:1rem 1.3rem;min-width:120px;';
+    card.innerHTML=`
+      <div style="font-size:1.4rem;">${CHARS[i]}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;color:var(--dark);text-align:center;">${groups[i]}</div>
+      <div id="die-face-${i}" style="margin-top:0.3rem;">${diceSVG(1,68,'var(--parchment)')}</div>
+      <div id="die-num-${i}" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--text3);">—</div>
+    `;
+    diceArea.appendChild(card);
+  });
+
+  function animateAndRoll(){
+    rollBtn.disabled=true;
+    rollBtn.style.opacity='0.5';
+    resultEl.style.display='none';
+
+    // Animate all dice rapidly for 1.2s, then settle
+    let ticks=0;
+    const maxTicks=18;
+    const interval=setInterval(()=>{
+      tiedGroupIdxs.forEach(i=>{
+        const face=document.getElementById('die-face-'+i);
+        const tmp=Math.ceil(Math.random()*6);
+        face.innerHTML=diceSVG(tmp,68,'var(--mid2)');
+      });
+      ticks++;
+      if(ticks>=maxTicks){
+        clearInterval(interval);
+        settleRoll();
+      }
+    },70);
+  }
+
+  function settleRoll(){
+    const rolled={};
+    tiedGroupIdxs.forEach(i=>{
+      const v=Math.ceil(Math.random()*6);
+      rolled[i]=v;
+      document.getElementById('die-face-'+i).innerHTML=diceSVG(v,68,'var(--gold)');
+      document.getElementById('die-num-'+i).style.color='var(--gold)';
+      document.getElementById('die-num-'+i).textContent=v;
+    });
+
+    const maxVal=Math.max(...tiedGroupIdxs.map(i=>rolled[i]));
+    const winners=tiedGroupIdxs.filter(i=>rolled[i]===maxVal);
+
+    // Highlight winners vs losers
+    tiedGroupIdxs.forEach(i=>{
+      const card=document.getElementById('dice-card-'+i);
+      if(winners.includes(i)){
+        card.style.borderColor='var(--gold)';
+        card.style.background='var(--gold-pale)';
+        card.style.boxShadow='0 0 0 3px rgba(184,134,11,0.18)';
+      } else {
+        card.style.opacity='0.5';
+      }
+    });
+
+    resultEl.style.display='block';
+    const svgStar=`<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="vertical-align:middle;margin-right:4px"><path d="M10 2 L12.5 8 L19 8.7 L14 13.2 L15.5 20 L10 16.5 L4.5 20 L6 13.2 L1 8.7 L7.5 8 Z" fill="#e8c84a" stroke="#b8860b" stroke-width="0.8" stroke-linejoin="round"/></svg>`;
+
+    if(winners.length===1){
+      scores[winners[0]]+=5;
+      resultEl.innerHTML=`<div class="tb-result-card">
+        <div style="font-size:1.05rem;font-family:'Playfair Display',serif;color:var(--dark);margin-bottom:0.7rem;">Resultado do Desempate Final</div>
+        <div style="padding:0.7rem 1rem;background:var(--gold-pale);border-radius:9px;border:1px solid rgba(184,134,11,0.3);font-size:0.85rem;color:var(--dark);margin-bottom:0.8rem;">${svgStar} <strong>${groups[winners[0]]}</strong> tirou <strong>${maxVal}</strong> e vence o desempate! +5 pts!</div>
+        <button class="cont-btn" style="margin-top:0.5rem;" onclick="showPodium()">Ver pódio final <em>→</em></button>
+      </div>`;
+    } else {
+      // Still tied — re-roll between the tied winners
+      const tiedNames=winners.map(i=>groups[i]).join(' e ');
+      resultEl.innerHTML=`<div class="tb-result-card">
+        <div style="padding:0.6rem 0.9rem;background:var(--terra-pale);border-radius:9px;border:1px solid rgba(154,60,24,0.2);font-size:0.84rem;color:var(--terra);margin-bottom:0.8rem;"><strong>${tiedNames}</strong> tiraram <strong>${maxVal}</strong> — empate! Rolando novamente…</div>
+        <button class="cont-btn" style="margin-top:0.3rem;" id="reroll-btn">🎲 Rolar de novo <em>→</em></button>
+      </div>`;
+      // Restrict next roll to only the still-tied groups
+      tiedGroupIdxs=winners;
+      // Dim groups that are out
+      const allIdxs=[...Array(groups.length).keys()];
+      allIdxs.forEach(i=>{
+        const card=document.getElementById('dice-card-'+i);
+        if(card && !winners.includes(i)) card.style.display='none';
+      });
+      document.getElementById('reroll-btn').onclick=()=>{
+        resultEl.style.display='none';
+        tiedGroupIdxs.forEach(i=>{
+          const card=document.getElementById('dice-card-'+i);
+          card.style.borderColor='var(--border2)';
+          card.style.background='#fff';
+          card.style.boxShadow='none';
+          card.style.opacity='1';
+          document.getElementById('die-face-'+i).innerHTML=diceSVG(1,68,'var(--parchment)');
+          document.getElementById('die-num-'+i).textContent='—';
+          document.getElementById('die-num-'+i).style.color='var(--text3)';
+        });
+        animateAndRoll();
+      };
+    }
+  }
+
+  rollBtn.onclick=animateAndRoll;
+}
+
+function submitTiebreaker(){
+  const ans=tbQuestion.a;
+  let results=[];
+  let anyEmpty=false;
+  tiedGroupIdxs.forEach(i=>{
+    const v=document.getElementById('tb-inp-'+i).value;
+    if(v===''||v===null){anyEmpty=true; return;}
+    results.push({idx:i, val:parseInt(v), diff:Math.abs(parseInt(v)-ans)});
+  });
+  if(anyEmpty||results.length<tiedGroupIdxs.length){alert('Por favor, todos os grupos devem digitar um número!'); return;}
+
+  results.sort((a,b)=>a.diff-b.diff);
+  const minDiff=results[0].diff;
+  const winners=results.filter(r=>r.diff===minDiff);
+
+  document.getElementById('tb-answer-reveal').innerHTML=`A resposta correta era: <strong>${ans}</strong>`;
+  const rows=document.getElementById('tb-res-rows'); rows.innerHTML='';
+  results.forEach((r,rank)=>{
+    const isWinner=r.diff===minDiff;
+    const row=document.createElement('div'); row.className='tb-res-row '+(isWinner?'winner':'loser');
+    row.innerHTML=`${isWinner?`<span class="tb-winner-badge"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M12 2 L14.5 8.5 L21.5 9.2 L16.5 13.8 L18 20.5 L12 17 L6 20.5 L7.5 13.8 L2.5 9.2 L9.5 8.5 Z" fill="#e8c84a" stroke="#b8860b" stroke-width="1" stroke-linejoin="round"/></svg></span>`:`<span style="width:24px;text-align:center;font-family:Playfair Display,serif;color:var(--text3)">#${rank+1}</span>`}${CHARS[r.idx]}<span class="tb-res-name">${groups[r.idx]}</span><span class="tb-res-diff ${isWinner?'best':''}">Chutou ${r.val} · diferença: ${r.diff}</span>`;
+    rows.appendChild(row);
+  });
+
+  const svgStar=`<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="vertical-align:middle;margin-right:4px"><path d="M10 2 L12.5 8 L19 8.7 L14 13.2 L15.5 20 L10 16.5 L4.5 20 L6 13.2 L1 8.7 L7.5 8 Z" fill="#e8c84a" stroke="#b8860b" stroke-width="0.8" stroke-linejoin="round"/></svg>`;
+  if(winners.length===1){
+    scores[winners[0].idx]+=5;
+    const note=document.createElement('div');
+    note.style.cssText='margin-top:0.6rem;font-size:0.8rem;color:var(--text2);padding:0.5rem 0.8rem;background:var(--gold-pale);border-radius:8px;';
+    note.innerHTML=`${svgStar} <strong>${groups[winners[0].idx]}</strong> recebe +5 pts de bônus pelo desempate!`;
+    rows.appendChild(note);
+    document.getElementById('tb-submit-btn').style.display='none';
+    document.getElementById('tb-result').style.display='block';
+  } else {
+    // still tied → next TB question or reaction tiebreaker
+    const note=document.createElement('div');
+    note.style.cssText='margin-top:0.6rem;font-size:0.8rem;color:var(--text2);padding:0.5rem 0.8rem;background:var(--terra-pale);border-radius:8px;';
+    const unused=TB_QS.map((_,i)=>i).filter(i=>!tbUsedIdxs.includes(i));
+    const hasMore=unused.length>0;
+    note.innerHTML=`<svg viewBox="0 0 20 20" fill="none" width="14" height="14" style="vertical-align:middle;margin-right:4px"><path d="M10 3 L10 11 M10 14 L10 16" stroke="var(--terra)" stroke-width="2.5" stroke-linecap="round"/></svg> Empate perfeito! ${hasMore?'Próxima pergunta de desempate...':'Partindo para o sorteio por dado!'}`;
+    rows.appendChild(note);
+    document.getElementById('tb-submit-btn').style.display='none';
+    document.getElementById('tb-result').style.display='block';
+    // update tiedGroupIdxs to only the still-tied winners
+    tiedGroupIdxs=winners.map(w=>w.idx);
+    // add continue button that goes to next TB
+    const contBtn=document.createElement('button');
+    contBtn.className='cont-btn'; contBtn.style.marginTop='0.8rem';
+    contBtn.innerHTML=hasMore?'Próxima pergunta <em>→</em>':'Desempate final <em>→</em>';
+    contBtn.onclick=()=>showTiebreaker();
+    document.getElementById('tb-res-rows').appendChild(contBtn);
+  }
+}
+
+function showPodium(){
+  showSc('podium-screen'); launchConf();
+  const sorted=[...groups.map((g,i)=>({name:g,score:scores[i],char:CHARS[i]}))].sort((a,b)=>b.score-a.score);
+  const wrap=document.getElementById('pod-wrap'); wrap.innerHTML='';
+  const ord=sorted.length>=3?[sorted[1],sorted[0],sorted[2]]:sorted.length===2?[sorted[1],sorted[0]]:[sorted[0]];
+  const bars=sorted.length>=3?['pb2','pb1','pb3']:sorted.length===2?['pb2','pb1']:['pb1'];
+  const pos=sorted.length>=3?['2º','1º','3º']:sorted.length===2?['2º','1º']:['1º'];
+  ord.forEach((item,pi)=>{
+    const bl=document.createElement('div'); bl.className='pod-block';
+    bl.innerHTML=`
+      <div class="pod-char">${item.char}</div>
+      <div class="pod-char-nm">${item.name}</div>
+      <div class="pod-char-pts">${item.score} pts</div>
+      <div class="pod-bar ${bars[pi]}">${pos[pi]}</div>`;
+    wrap.appendChild(bl);
+    setTimeout(()=>bl.classList.add('show'),200+pi*220);
+  });
+  const rest=document.getElementById('rest-lst'); rest.innerHTML='';
+  sorted.slice(3).forEach((item,i)=>{
+    const el=document.createElement('div'); el.className='rest-it'; el.style.animationDelay=(0.9+i*0.15)+'s';
+    el.innerHTML=`<div style="font-family:'Playfair Display',serif;font-size:0.9rem;width:26px;color:var(--text3)">#${i+4}</div>${item.char}<div style="flex:1;font-weight:800;font-size:0.88rem">${item.name}</div><div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:0.95rem">${item.score} pts</div>`;
+    rest.appendChild(el);
+  });
+}
+
+function launchConf(){
+  const c=document.getElementById('confetti'); c.innerHTML='';
+  const cols=['#b8860b','#d4a017','#9a3c18','#c0522a','#6b5240','#e8c84a','#f0e6c8','#2c1a0e'];
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div'); p.className='conf-p';
+    p.style.left=Math.random()*100+'%';
+    p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.width=(Math.random()*9+5)+'px'; p.style.height=(Math.random()*9+5)+'px';
+    p.style.borderRadius=Math.random()>0.5?'50%':'3px';
+    p.style.animationDuration=(Math.random()*2.5+1.5)+'s';
+    p.style.animationDelay=(Math.random()*2.5)+'s';
+    c.appendChild(p);
+  }
+  setTimeout(()=>c.innerHTML='',6000);
+}
+
+function resetGame(){groups=[]; scores=[]; curQ=0; curG=0; answered=false; lastCorrectPos=-1; tbUsedIdxs=[]; stopTimer(); if(readingTimeout){clearTimeout(readingTimeout);readingTimeout=null;} if(turnOverlayTimeout){clearTimeout(turnOverlayTimeout);turnOverlayTimeout=null;} const ex=document.querySelector('.reading-overlay'); if(ex)ex.remove(); const eo=document.getElementById('turn-overlay-el'); if(eo)eo.remove(); showSc('instr-screen'); renderGInputs();}
+</script>
+</body>
+</html>
